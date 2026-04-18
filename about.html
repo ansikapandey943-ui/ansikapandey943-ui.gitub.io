@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - MovieVerse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Movie<span>Verse</span></div>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Movies</a>
+    <a href="add-review.html">Add Review</a>
+    <a href="reviews.html">View Reviews</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-buttons" id="auth-area"></div>
+  <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>🎞️ About MovieVerse</h1>
+    <p>A simple movie review website built with HTML, CSS and JavaScript.</p>
+  </div>
+
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="card-icon">🎬</div>
+        <h3>What is MovieVerse?</h3>
+        <p>MovieVerse is a beginner web project where you can browse movies, write reviews, and get personalised recommendations based on the genres you enjoy most.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">💾</div>
+        <h3>How does data get saved?</h3>
+        <p>All reviews are stored in your browser using <strong>localStorage</strong>. No server or database is needed. Your data stays on your computer and you can export it as a CSV file anytime.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">⚙️</div>
+        <h3>Technologies Used</h3>
+        <ul>
+          <li>HTML5 for page structure</li>
+          <li>CSS3 for styling and layout</li>
+          <li>JavaScript for interactivity</li>
+          <li>localStorage for saving reviews</li>
+          <li>Google Fonts (Poppins)</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">✨</div>
+        <h3>Features</h3>
+        <ul>
+          <li>Browse 110+ movies from 16 languages</li>
+          <li>Filter by genre and language</li>
+          <li>Flip cards showing movie details</li>
+          <li>Add reviews with star ratings</li>
+          <li>Personalised recommendations</li>
+          <li>Export reviews to CSV</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:30px; display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+      <a href="browse.html" class="btn btn-primary">🎬 Browse Movies</a>
+      <a href="add-review.html" class="btn btn-outline">✏️ Write a Review</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Movie<span>Verse</span></div>
+  <div class="footer-nav">
+    <a href="index.html">Home</a><a href="browse.html">Browse</a>
+    <a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="about.html">About</a>
+  </div>
+  <p>© 2024 MovieVerse · Built with HTML, CSS and JavaScript</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", App.init);
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - MovieVerse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Movie<span>Verse</span></div>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Movies</a>
+    <a href="add-review.html">Add Review</a>
+    <a href="reviews.html">View Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-buttons" id="auth-area"></div>
+  <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>🌟 Sign Up</h1>
+    <p>Create a free account and start reviewing movies today.</p>
+  </div>
+
+  <div class="section">
+    <div class="auth-layout">
+
+      <div class="form-wrapper" style="flex:1; min-width:280px; max-width:460px;">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join the MovieVerse community</p>
+
+        <div class="success-msg" id="success-msg">✅ Account created! Welcome to MovieVerse!</div>
+
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Your full name">
+            <div class="error-msg" id="name-error">Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="error-msg" id="email-error">Please enter a valid email.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-field">
+              <input type="password" id="password" placeholder="At least 6 characters">
+              <button type="button" class="toggle-pw-btn" id="toggle-pw">👁</button>
+            </div>
+            <div class="error-msg" id="pw-error">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm">Confirm Password *</label>
+            <div class="password-field">
+              <input type="password" id="confirm" placeholder="Repeat your password">
+              <button type="button" class="toggle-pw-btn" id="toggle-confirm">👁</button>
+            </div>
+            <div class="error-msg" id="confirm-error">Passwords do not match.</div>
+          </div>
+
+          <button type="submit" class="btn-submit">🚀 Create Account</button>
+        </form>
+
+        <div class="auth-link-row">
+          Already have an account? <a href="login.html">Log In</a><br>
+          <a href="index.html" style="color:#888; font-size:13px;">← Back to Home</a>
+        </div>
+      </div>
+
+      <div class="auth-side">
+        <div class="big-icon">🍿</div>
+        <h3>Why Join MovieVerse?</h3>
+        <p>Be part of a growing community of film lovers from around the world.</p>
+        <ul>
+          <li>🤖 Personalised recommendations</li>
+          <li>📊 Your own review history</li>
+          <li>🌐 Discover world cinema</li>
+          <li>📥 Export your reviews anytime</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Movie<span>Verse</span></div>
+  <p>© 2024 MovieVerse · Your personal cinema universe</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", App.initSignup);
+</script>
+</body>
+</html>

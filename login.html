@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - MovieVerse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Movie<span>Verse</span></div>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Movies</a>
+    <a href="add-review.html">Add Review</a>
+    <a href="reviews.html">View Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-buttons" id="auth-area"></div>
+  <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>👤 Login</h1>
+    <p>Welcome back! Log in to access your reviews and recommendations.</p>
+  </div>
+
+  <div class="section">
+    <div class="auth-layout">
+
+      <div class="form-wrapper" style="flex:1; min-width:280px; max-width:460px;">
+        <h2>Log In</h2>
+        <p class="subtitle">Enter your email and password</p>
+
+        <div class="success-msg" id="success-msg">✅ Login successful! Redirecting...</div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="error-msg" id="email-error">Please enter a valid email.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-field">
+              <input type="password" id="password" placeholder="Your password">
+              <button type="button" class="toggle-pw-btn" id="toggle-pw">👁</button>
+            </div>
+            <div class="error-msg" id="pw-error">Please enter your password.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="remember"> Remember me
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">🔑 Log In</button>
+        </form>
+
+        <div class="auth-link-row">
+          Don't have an account? <a href="signup.html">Sign Up</a><br>
+          <a href="index.html" style="color:#888; font-size:13px;">← Back to Home</a>
+        </div>
+      </div>
+
+      <div class="auth-side">
+        <div class="big-icon">🎭</div>
+        <h3>Your Cinema Universe</h3>
+        <p>Log in to get personalised movie recommendations based on your ratings.</p>
+        <ul>
+          <li>✨ Personalised recommendations</li>
+          <li>📝 Manage your reviews</li>
+          <li>⭐ Track your ratings</li>
+          <li>🌍 Discover world cinema</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Movie<span>Verse</span></div>
+  <p>© 2024 MovieVerse · Your personal cinema universe</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", App.initLogin);
+</script>
+</body>
+</html>

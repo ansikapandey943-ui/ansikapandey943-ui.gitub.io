@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - MovieVerse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Movie<span>Verse</span></div>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Movies</a>
+    <a href="add-review.html">Add Review</a>
+    <a href="reviews.html">View Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+  <div class="header-buttons" id="auth-area"></div>
+  <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>📬 Contact Us</h1>
+    <p>Got a question or suggestion? We'd love to hear from you!</p>
+  </div>
+
+  <div class="section">
+    <div class="contact-layout">
+
+      <div class="form-wrapper" style="flex:2; min-width:280px;">
+        <h2>Send a Message</h2>
+        <p class="subtitle">Fill in the form and we'll get back to you soon.</p>
+
+        <div class="success-msg" id="contact-success">✅ Message sent! We'll reply soon.</div>
+
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="con-name">Your Name *</label>
+            <input type="text" id="con-name" placeholder="Jane Smith">
+            <div class="error-msg" id="con-name-error">Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="con-email">Email Address *</label>
+            <input type="email" id="con-email" placeholder="you@example.com">
+            <div class="error-msg" id="con-email-error">Please enter a valid email.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="con-subject">Subject *</label>
+            <select id="con-subject">
+              <option value="">-- Select a topic --</option>
+              <option value="General">General Inquiry</option>
+              <option value="Movie Suggestion">Movie Suggestion</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error-msg" id="con-subject-error">Please select a subject.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="con-message">Message *</label>
+            <textarea id="con-message" placeholder="Write your message here..."></textarea>
+            <div class="error-msg" id="con-message-error">Please write a message.</div>
+          </div>
+
+          <button type="submit" class="btn-submit">📨 Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="icon">📧</div>
+          <h4>Email</h4>
+          <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c7afa2ababa887aaa8b1aea2b1a2b5b4a2e9a6b7b7">[email&#160;protected]</a></p>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon">💬</div>
+          <h4>Community</h4>
+          <p>Join our Discord to chat about films.</p>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon">🐛</div>
+          <h4>Found a Bug?</h4>
+          <p>Use the Bug Report subject to let us know.</p>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon">⏱️</div>
+          <h4>Response Time</h4>
+          <p>We usually reply within 24-48 hours.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Movie<span>Verse</span></div>
+  <p>© 2024 MovieVerse · Your personal cinema universe</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    App.init();
+    
+    var form = document.getElementById("contact-form");
+    if (form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        var ok = true;
+
+        function check(id, errId, bad) {
+          var el  = document.getElementById(id);
+          var err = document.getElementById(errId);
+          if (bad) {
+            if (el) el.classList.add("error"); 
+            if (err) err.classList.add("show"); 
+            ok = false;
+          } else {
+            if (el) el.classList.remove("error"); 
+            if (err) err.classList.remove("show");
+          }
+        }
+
+        var emailEl = document.getElementById("con-email");
+        var nameEl = document.getElementById("con-name");
+        var subEl = document.getElementById("con-subject");
+        var msgEl = document.getElementById("con-message");
+
+        var email = emailEl ? emailEl.value : "";
+        check("con-name",    "con-name-error",    !nameEl || !nameEl.value.trim());
+        check("con-email",   "con-email-error",   !email || email.indexOf("@") === -1);
+        check("con-subject", "con-subject-error", !subEl || !subEl.value);
+        check("con-message", "con-message-error", !msgEl || !msgEl.value.trim());
+
+        if (!ok) return;
+
+        var successMsg = document.getElementById("contact-success");
+        if (successMsg) successMsg.classList.add("show");
+        form.reset();
+        setTimeout(function() {
+          if (successMsg) successMsg.classList.remove("show");
+        }, 3000);
+      });
+    }
+  });
+</script>
+</body>
+</html>
