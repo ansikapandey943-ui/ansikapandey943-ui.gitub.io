@@ -1,13 +1,4 @@
-/**
- * api.js — Network / API layer
- * All external fetch calls live here. Nothing else in the app calls fetch().
- *
- * Strategy:
- *   1. TMDB direct lookup by tmdbId  — zero-ambiguity, guaranteed correct poster
- *   2. TMDB search by title + year   — fallback for movies without a tmdbId
- *   3. OMDb by title + year          — second fallback for wide coverage
- *   4. null                          — show emoji placeholder
- */
+
 
 var API = (function () {
 
